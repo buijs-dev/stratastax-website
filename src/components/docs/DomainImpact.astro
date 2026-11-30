@@ -1,0 +1,79 @@
+---
+// What a journey does to the domain: per action, the entities it touches.
+interface ImpactGroup {
+    action: 'Creates' | 'Updates' | 'Deletes' | 'Reads';
+    entities: string[];
+}
+
+interface Props {
+    groups: ImpactGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+<div class="impact not-content">
+    {
+        groups.map((group) => (
+            <div class="group">
+                <p class="action">{group.action}</p>
+                <ul>
+                    {group.entities.map((entity) => (
+                        <li>
+                            <span class="check" aria-hidden="true">
+                                ✓
+                            </span>
+                            <code>{entity}</code>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))
+    }
+</div>
+
+<style>
+    .impact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem 2.5rem;
+        margin: 1rem 0;
+    }
+
+    .group {
+        min-width: 160px;
+    }
+
+    .action {
+        margin: 0 0 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--sl-color-text-accent);
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .check {
+        color: #047857;
+        font-size: 0.8rem;
+    }
+
+    code {
+        font-size: 0.8125rem;
+    }
+</style>

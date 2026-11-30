@@ -1,0 +1,113 @@
+---
+// The frame of the landing page: Fondamenta's base styles, the maker bar on top and the footer. The documentation
+// under /docs/ is Starlight, which gets the same style from the Fondamenta plugin.
+import '@buijs-dev/fondamenta/base.css';
+import FamilyBar from '@buijs-dev/fondamenta/components/FamilyBar.astro';
+import { familyById } from '@buijs-dev/fondamenta';
+import { site, url } from '../data/site';
+
+interface Props {
+    title: string;
+    description: string;
+}
+
+const { title, description } = Astro.props;
+const stratastax = familyById('stratastax')!;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#0f1218" />
+        <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    </head>
+    <body style={`--accent:${stratastax.accent}`}>
+        <FamilyBar current="stratastax" variant="maker" />
+        <header class="top field gutter">
+            <nav class="wrap" aria-label="Main">
+                <a class="name" href={url('/')}>Stratastax</a>
+                <div class="links">
+                    <a href={url('/docs/')}>Docs</a>
+                    {site.appLive ? <a href={site.appUrl}>App</a> : <span class="soon" title="Coming soon">App</span>}
+                    <a href={site.githubUrl}>GitHub</a>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <slot />
+        </main>
+        <footer class="foot field gutter">
+            <div class="wrap">
+                <span class="sub">Stratastax, made by <a href="https://buijs.dev/">buijs.dev</a>.</span>
+                <span class="links">
+                    <a href={url('/docs/')}>Documentation</a>
+                    <a href={site.githubUrl}>GitHub</a>
+                </span>
+            </div>
+        </footer>
+    </body>
+</html>
+
+<style>
+    .top {
+        border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    }
+
+    .top nav,
+    .foot .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .top nav {
+        min-height: 64px;
+    }
+
+    .name {
+        font-family: var(--display);
+        font-stretch: var(--wide);
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+    }
+
+    .links {
+        display: flex;
+        gap: 24px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .links a {
+        text-decoration: none;
+        color: var(--fsub);
+    }
+
+    .links a:hover {
+        color: var(--fink);
+    }
+
+    .soon {
+        color: var(--fsub);
+        opacity: 0.55;
+        cursor: default;
+    }
+
+    .foot {
+        padding-block: 40px;
+        font-size: 15px;
+    }
+
+    .foot .sub a {
+        color: var(--fink);
+    }
+</style>

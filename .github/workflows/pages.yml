@@ -1,0 +1,27 @@
+name: Pages
+
+# Builds stratastax.dev, the landing page on / and the documentation under /docs/, and deploys it to GitHub Pages. It
+# deploys from develop, so the site follows every merged change.
+# SITE_URL and SITE_BASE (repository variables) override where it is served; empty means https://stratastax.dev/.
+on:
+  push:
+    branches: [ develop ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    uses: buijs-dev/ci-templates/.github/workflows/astro-pages.yml@main
+    with:
+      # .env carries SITE_URL and SITE_BASE into the build (astro.config.mjs); empty means the default.
+      prebuild: |
+        printf 'SITE_URL=%s\nSITE_BASE=%s\n' '${{ vars.SITE_URL }}' '${{ vars.SITE_BASE }}' > .env

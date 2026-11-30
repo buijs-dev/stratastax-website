@@ -1,0 +1,72 @@
+---
+// A row of figures under the hero.
+interface Props {
+    stats: { value: string; label: string }[];
+}
+
+const { stats } = Astro.props;
+---
+
+<div class="stats gutter">
+    <ul class="wrap" role="list">
+        {
+            stats.map((stat) => (
+                <li>
+                    <span class="value display">{stat.value}</span>
+                    <span class="label sub">{stat.label}</span>
+                </li>
+            ))
+        }
+    </ul>
+</div>
+
+<style>
+    .stats {
+        border-bottom: var(--rw) solid var(--rule);
+    }
+
+    ul {
+        list-style: none;
+        margin: 0 auto;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 36px 24px 36px 0;
+    }
+
+    li + li {
+        border-left: var(--rw) solid var(--rule);
+        padding-left: 24px;
+    }
+
+    .value {
+        font-size: clamp(36px, 4.5vw, 56px);
+        color: var(--accent);
+    }
+
+    .label {
+        font-size: 15px;
+    }
+
+    @media (max-width: 560px) {
+        ul {
+            grid-template-columns: 1fr;
+        }
+
+        li,
+        li + li {
+            padding: 20px 0;
+            border-left: 0;
+        }
+
+        li + li {
+            border-top: var(--rw) solid var(--rule);
+        }
+    }
+</style>

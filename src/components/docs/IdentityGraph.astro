@@ -1,0 +1,74 @@
+---
+// How a player's identity is put together: from the match that saw them to the person who claims them.
+const nodes = [
+    { kind: 'canonical', title: 'Canonical Player', text: 'Persistent identity', next: 'claims ↓' },
+    { kind: 'edge', title: 'Claim Edge', text: 'Approved relationship', next: 'links ↓' },
+    { kind: 'ghost', title: 'Ghost Player', text: 'Observed player', next: 'referenced by ↑' },
+    { kind: 'match', title: 'Match', text: 'Historical record' },
+];
+---
+
+<div class="graph not-content">
+    {
+        nodes.map((node) => (
+            <>
+                <div class:list={['node', node.kind]}>
+                    <p class="title">{node.title}</p>
+                    <p class="text">{node.text}</p>
+                </div>
+                {node.next && <p class="arrow">{node.next}</p>}
+            </>
+        ))
+    }
+</div>
+
+<style>
+    .graph {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 2rem 0;
+    }
+
+    .node {
+        width: 260px;
+        padding: 1rem;
+        text-align: center;
+        border: 1px solid var(--sl-color-hairline);
+        border-top: 3px solid var(--tone);
+        border-radius: 6px;
+        background: var(--sl-color-bg);
+    }
+
+    .canonical {
+        --tone: #6d28d9;
+    }
+
+    .edge {
+        --tone: #8b5cf6;
+    }
+
+    .ghost {
+        --tone: #c4b5fd;
+    }
+
+    .match {
+        --tone: var(--sl-color-gray-4);
+    }
+
+    p {
+        margin: 0;
+    }
+
+    .title {
+        font-weight: 700;
+        color: var(--sl-color-white);
+    }
+
+    .text,
+    .arrow {
+        font-size: 0.875rem;
+        color: var(--sl-color-gray-3);
+    }
+</style>

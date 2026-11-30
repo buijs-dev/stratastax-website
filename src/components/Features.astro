@@ -1,0 +1,78 @@
+---
+// What Stratastax does, as a grid of numbered cards.
+interface Props {
+    features: { title: string; description: string }[];
+}
+
+const { features } = Astro.props;
+---
+
+<section id="features" class="section gutter">
+    <div class="wrap">
+        <div class="head">
+            <span class="chip" style="--pc: var(--accent)">Features</span>
+            <h2>Built around connected player data.</h2>
+            <p class="sub">
+                Instead of isolated score sheets, Stratastax creates a living network of players, sessions and games.
+            </p>
+        </div>
+        <ul role="list">
+            {
+                features.map((feature, index) => (
+                    <li>
+                        <span class="nr">{String(index + 1).padStart(2, '0')}</span>
+                        <h3>{feature.title}</h3>
+                        <p class="sub">{feature.description}</p>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</section>
+
+<style>
+    .head {
+        max-width: 40em;
+        margin-bottom: clamp(32px, 4vw, 56px);
+    }
+
+    .head h2 {
+        margin: 16px 0;
+    }
+
+    .head p {
+        margin: 0;
+        font-size: 18px;
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+    }
+
+    li {
+        padding: 28px 24px;
+        border: var(--rw) solid var(--rule);
+        border-top: 3px solid var(--accent);
+        border-radius: 6px;
+    }
+
+    .nr {
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--accent);
+    }
+
+    h3 {
+        margin: 16px 0 12px;
+    }
+
+    li p {
+        margin: 0;
+        font-size: 16px;
+    }
+</style>

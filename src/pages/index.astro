@@ -1,0 +1,43 @@
+---
+// stratastax.dev: the landing page. The documentation is under /docs/ (Starlight, src/content/docs/docs).
+import Landing from '../layouts/Landing.astro';
+import Hero from '../components/Hero.astro';
+import StatsBar from '../components/StatsBar.astro';
+import Features from '../components/Features.astro';
+import CTA from '../components/CTA.astro';
+
+const features = [
+    {
+        title: 'Connected player profiles',
+        description: 'Players, games, sessions and statistics are all linked automatically, with no manual wiring.',
+    },
+    {
+        title: 'Claim existing players',
+        description: 'Friends can create an account later and inherit all their history, so no data is ever lost.',
+    },
+    {
+        title: 'Track every session',
+        description: 'Log scores, placements, notes and the players who joined, for every game night, in seconds.',
+    },
+    {
+        title: 'Cross-game insights',
+        description: 'See trends, win rates, favourite games and recurring groups across all your sessions.',
+    },
+];
+
+const stats = [
+    { value: '∞', label: 'Players supported' },
+    { value: '100%', label: 'Free to use' },
+    { value: '0', label: 'Excuses for losing' },
+];
+---
+
+<Landing
+    title="Stratastax · Board game night, properly tracked"
+    description="Track every game night with connected player profiles, session logs and cross-game insights. Never lose a score again."
+>
+    <Hero />
+    <StatsBar stats={stats} />
+    <Features features={features} />
+    <CTA />
+</Landing>

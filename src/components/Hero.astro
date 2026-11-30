@@ -1,0 +1,139 @@
+---
+// The night field on top of the landing page: what Stratastax is, the logo drawn large, and the way in.
+import Mark from '@buijs-dev/fondamenta/components/Mark.astro';
+import { familyById } from '@buijs-dev/fondamenta';
+import { site, url } from '../data/site';
+
+const stratastax = familyById('stratastax')!;
+---
+
+<section class="hero field gutter">
+    <div class="wrap grid">
+        <div>
+            <p class="badge">
+                <span class="status">{site.appLive ? 'Live' : 'Coming soon'}</span>
+                <span class="sub">Open source · Free</span>
+            </p>
+            <h1 class="display">
+                Board game night,<br /><span class="lit">properly tracked.</span>
+            </h1>
+            <p class="lead sub">
+                Stratastax creates a living network of players, matches and games, so the stats you care about are
+                always one tap away.
+            </p>
+            <div class="actions">
+                {
+                    site.appLive ? (
+                        <a class="btn primary" href={site.appUrl}>
+                            Open the app
+                        </a>
+                    ) : (
+                        <span class="btn primary soon" aria-disabled="true">
+                            App coming soon
+                        </span>
+                    )
+                }
+                <a class="btn outline" href={url('/docs/')}>Documentation</a>
+            </div>
+        </div>
+        <div class="logo">
+            <Mark project={stratastax} size={180} />
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero {
+        padding-block: clamp(56px, 9vw, 128px);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 48px;
+        align-items: center;
+    }
+
+    .badge {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 0 28px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .status {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+    }
+
+    h1 {
+        font-size: clamp(42px, 6.4vw, 92px);
+    }
+
+    .lit {
+        color: #c4b5fd;
+    }
+
+    .lead {
+        max-width: 34em;
+        margin: 28px 0 36px;
+        font-size: clamp(17px, 1.6vw, 20px);
+    }
+
+    .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 12px 22px;
+        border-radius: 6px;
+        font-weight: 650;
+        font-size: 16px;
+        text-decoration: none;
+        border: 1.5px solid transparent;
+    }
+
+    .primary {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .primary.soon {
+        background: transparent;
+        border-color: rgb(196 181 253 / 0.45);
+        color: #c4b5fd;
+        cursor: default;
+    }
+
+    .outline {
+        border-color: rgb(255 255 255 / 0.28);
+        color: var(--fink);
+    }
+
+    .outline:hover {
+        border-color: var(--fink);
+    }
+
+    .logo {
+        display: flex;
+        justify-content: center;
+    }
+
+    @media (max-width: 760px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+
+        .logo {
+            display: none;
+        }
+    }
+</style>

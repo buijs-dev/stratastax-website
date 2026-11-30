@@ -1,0 +1,64 @@
+---
+// The closing call: where Stratastax stands and how to take part.
+import { site, url } from '../data/site';
+---
+
+<section class="section gutter">
+    <div class="wrap cta">
+        <h2>Want to be the first to know when we launch?</h2>
+        <p class="sub">
+            Stratastax is in heavy development. Read <a href={url('/docs/')}>the documentation</a> to see where it is
+            headed, get in touch with feedback, or suggest a feature you would like to see.
+        </p>
+        <div class="actions">
+            <a class="btn primary" href={`mailto:${site.contactEmail}`}>Get in touch</a>
+            <a class="btn outline" href={site.feedbackUrl}>Feedback and features ↗</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .cta {
+        max-width: 44em;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    p {
+        margin: 20px 0 32px;
+        font-size: 18px;
+    }
+
+    p a {
+        color: var(--accent);
+    }
+
+    .actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-flex;
+        padding: 12px 22px;
+        border-radius: 6px;
+        font-weight: 650;
+        text-decoration: none;
+        border: 1.5px solid transparent;
+    }
+
+    .primary {
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .outline {
+        border-color: var(--rule);
+    }
+
+    .outline:hover {
+        border-color: var(--ink);
+    }
+</style>
