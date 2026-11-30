@@ -3,6 +3,10 @@
 /dist/
 /.astro/
 
+# Bundled from stratastax-contract before every build (scripts/openapi.mjs), and its checkout in CI
+/public/openapi/
+/_sources/
+
 # SITE_URL and SITE_BASE, written by CI (see .github/workflows/pages.yml)
 /.env
 

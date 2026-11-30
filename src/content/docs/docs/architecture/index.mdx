@@ -33,9 +33,21 @@ The domains are `users`, `players`, `games`, `matches`, `playsets`, `groups`, `c
 whole contract.
 
 The contract has two sources that it is checked against: the OpenAPI description of the platform API and the database
-migrations. The OpenAPI description is published on this site as
-[`stratastax.platform.api-v1.yaml`](/openapi/stratastax.platform.api-v1.yaml). An API reference generated from the
-contract will take its place later.
+migrations.
+
+## The APIs
+
+Each service describes its API in OpenAPI. The descriptions live in
+[stratastax-contract](https://github.com/buijs-dev/stratastax-contract), split into a file per path and component, and
+every build of this site bundles them from the contract's `main` branch into a single file per API:
+
+| API | What it is for | Description |
+|---|---|---|
+| Platform | The engine: matches, players, games and everything around them. This is the API the app uses. | [`stratastax.platform.api-v1.yaml`](/openapi/stratastax.platform.api-v1.yaml) |
+| Game catalog | The pipeline of the [game catalog](/docs/architecture/game-catalog/): importing, reviewing and publishing games. | [`stratastax.catalog.api-v1.yaml`](/openapi/stratastax.catalog.api-v1.yaml) |
+| I18n | The translations of the Stratastax applications. The service behind it has not been built yet. | [`stratastax.i18n.api-v1.yaml`](/openapi/stratastax.i18n.api-v1.yaml) |
+
+An API reference generated from the contract will take the place of these files later.
 
 ## How the domain fits in
 

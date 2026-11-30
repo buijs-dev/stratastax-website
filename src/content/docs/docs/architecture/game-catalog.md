@@ -8,7 +8,7 @@ sidebar:
 The game catalog is the source and publisher of game data; the [engine](/docs/architecture/)
 owns the games. A ranked game on BoardGameGeek becomes a candidate here, is enriched, reviewed by a
 person and then published to the engine. It implements the
-catalog API and has a database of its own.
+[catalog API](/openapi/stratastax.catalog.api-v1.yaml) and has a database of its own.
 
 Repository: `stratastax-game-catalog` (private).
 

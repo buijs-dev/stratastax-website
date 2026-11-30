@@ -1,11 +1,16 @@
 name: Pages
 
 # Builds stratastax.dev, the landing page on / and the documentation under /docs/, and deploys it to GitHub Pages. It
-# deploys from develop, so the site follows every merged change.
+# deploys from develop, so the site follows every merged change. The OpenAPI specs under /openapi/ are bundled from the
+# main branch of stratastax-contract during the build (scripts/openapi.mjs), which is why that repository is a source.
 # SITE_URL and SITE_BASE (repository variables) override where it is served; empty means https://stratastax.dev/.
 on:
   push:
     branches: [ develop ]
+  # Sent by stratastax-contract (docs.yml) after a push to its main, so the published OpenAPI specs follow the contract.
+  # A repository_dispatch runs on the default branch, which is develop.
+  repository_dispatch:
+    types: [ contract-updated ]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +27,8 @@ jobs:
   pages:
     uses: buijs-dev/ci-templates/.github/workflows/astro-pages.yml@main
     with:
+      sources: |
+        buijs-dev/stratastax-contract@main:_sources/stratastax-contract
       # .env carries SITE_URL and SITE_BASE into the build (astro.config.mjs); empty means the default.
       prebuild: |
         printf 'SITE_URL=%s\nSITE_BASE=%s\n' '${{ vars.SITE_URL }}' '${{ vars.SITE_BASE }}' > .env
